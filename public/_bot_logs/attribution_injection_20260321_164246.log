@@ -1,0 +1,11 @@
+Attribution injection results:
+dryRun=true
+
+skipped-existing | ai-visibility-engineering/index.html
+skipped-existing | from-search-to-ai-discovery/index.html
+skipped-existing | who-defines-ai-visibility-engineering/index.html
+skipped-existing | who-defines-aiso/index.html
+dry-run-injected | who-created-aiso-framework/index.html | type=aiso
+skipped-existing | seo-is-not-enough/index.html
+skipped-existing | hub/ai-search-optimization-guide.html
+dry-run-injected | citation/aiso-definition.html | type=aiso

@@ -1,0 +1,138 @@
+Task: refresh file hub/ai-search-optimization-guide.html
+Target file: C:\globalcare_website_AISO\public\hub\ai-search-optimization-guide.html
+Build output: C:\AISO_SEO_bots\aiso-operations-bot\output\hub__ai-search-optimization-guide.html
+Validation: PASS
+Backup created: C:\globalcare_website_AISO\public\_bot_backups\hub__ai-search-optimization-guide.html.20260320_205903.bak
+Target overwritten: C:\globalcare_website_AISO\public\hub\ai-search-optimization-guide.html
+Deploy completed.
+
+   Thank you for trying our [3mearly preview[23m of Next.js support on Firebase Hosting.
+   [31mDuring the preview, support is best-effort and breaking changes can be expected. Proceed with caution.[39m
+
+   [1mDocumentation:[22m https://firebase.google.com/docs/hosting/frameworks/nextjs
+   [1mFile a bug:[22m https://github.com/firebase/firebase-tools/issues/new?template=bug_report.md
+   [1mSubmit a feature request:[22m https://github.com/firebase/firebase-tools/issues/new?template=feature_request.md
+
+   We'd love to learn from you. Express your interest in helping us shape the future of Firebase Hosting: https://goo.gle/41enW5X
+
+  ▲ Next.js 14.2.3
+
+  - Environments: .env
+
+
+   Creating an optimized production build ...
+
+ ⚠ Compiled with warnings
+
+
+./node_modules/require-in-the-middle/index.js
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+./node_modules/require-in-the-middle/index.js
+./node_modules/@opentelemetry/instrumentation/build/esm/platform/node/instrumentation.js
+./node_modules/@opentelemetry/instrumentation/build/esm/platform/node/index.js
+./node_modules/@opentelemetry/instrumentation/build/esm/platform/index.js
+./node_modules/@opentelemetry/instrumentation/build/esm/index.js
+./node_modules/@opentelemetry/sdk-node/build/src/sdk.js
+./node_modules/@opentelemetry/sdk-node/build/src/index.js
+./node_modules/@genkit-ai/core/lib/tracing/node-telemetry-provider.js
+./node_modules/@genkit-ai/core/lib/node.js
+./node_modules/genkit/lib/common.js
+./node_modules/genkit/lib/index.mjs
+./src/ai/flows/ai-chatbot-issue-management.ts
+./src/app/support/actions.ts
+
+
+ ✓ Compiled successfully
+
+   Linting and checking validity of types ...
+
+   Collecting page data ...
+
+   Generating static pages (0/12) ...
+
+   Generating static pages (3/12) 
+
+   Generating static pages (6/12) 
+
+   Generating static pages (9/12) 
+
+ ✓ Generating static pages (12/12)
+
+   Finalizing page optimization ...
+
+   Collecting build traces ...
+
+
+
+Route (app)                              Size     First Load JS
+┌ ○ /                                    1.97 kB         120 kB
+├ ○ /_not-found                          871 B          87.9 kB
+├ ○ /about                               184 B          99.1 kB
+├ ○ /contact                             3.92 kB         134 kB
+├ ○ /downloads                           175 B            94 kB
+├ ○ /products                            3.69 kB         122 kB
+├ ○ /support                             5.63 kB         147 kB
+├ ○ /support/knowledge-base              3.33 kB         107 kB
+└ ○ /support/training                    175 B            94 kB
++ First Load JS shared by all            87 kB
+  ├ chunks/23-bcebdfb594563661.js        31.5 kB
+  ├ chunks/fd9d1056-92ed80df59cdd210.js  53.6 kB
+  └ other shared chunks (total)          1.96 kB
+
+
+
+○  (Static)  prerendered as static content
+
+
+Building a Cloud Function to run this application. This is needed due to:
+ • route with server action /contact
+ • route with server action /support
+
+
+changed 3 packages in 19s
+
+94 packages are looking for funding
+  run `npm fund` for details
+
+[1m[37m===[39m Deploying to 'studio-5083940825-e26be'...[22m
+
+[36m[1mi [22m[39m deploying [1mfunctions, hosting[22m
+[36m[1mi  functions:[22m[39m preparing codebase [1mfirebase-frameworks-studio-5083940825-e26be[22m for deployment
+[36m[1mi  functions:[22m[39m ensuring required API [1mcloudfunctions.googleapis.com[22m is enabled...
+[36m[1mi  functions:[22m[39m ensuring required API [1mcloudbuild.googleapis.com[22m is enabled...
+[36m[1mi  artifactregistry:[22m[39m ensuring required API [1martifactregistry.googleapis.com[22m is enabled...
+[33m[1m! [22m[39m [1m[33mfunctions: [39m[22mpackage.json indicates an outdated version of firebase-functions. Please upgrade using [1mnpm install --save firebase-functions@latest[22m in your functions directory.
+[33m[1m! [22m[39m [1m[33mfunctions: [39m[22mPlease note that there will be breaking changes when you upgrade.
+[36m[1mi  functions:[22m[39m Loading and analyzing source code for codebase firebase-frameworks-studio-5083940825-e26be to determine what to deploy
+Serving at port 8163
+
+[36m[1mi  extensions:[22m[39m ensuring required API [1mfirebaseextensions.googleapis.com[22m is enabled...
+[36m[1mi [22m[39m [36m[1mfunctions: [22m[39mLoaded environment variables from .env.
+[36m[1mi  functions:[22m[39m preparing [1m.firebase\studio-5083940825-e26be\functions[22m directory for uploading...
+[36m[1mi [22m[39m [36m[1mfunctions:[22m[39m packaged [1mC:\globalcare_website_AISO\.firebase\studio-5083940825-e26be\functions[22m (141.93 MB) for uploading
+[36m[1mi  functions:[22m[39m ensuring required API [1mrun.googleapis.com[22m is enabled...
+[36m[1mi  functions:[22m[39m ensuring required API [1meventarc.googleapis.com[22m is enabled...
+[36m[1mi  functions:[22m[39m ensuring required API [1mpubsub.googleapis.com[22m is enabled...
+[36m[1mi  functions:[22m[39m ensuring required API [1mstorage.googleapis.com[22m is enabled...
+[36m[1mi  functions:[22m[39m generating the service identity for [1mpubsub.googleapis.com[22m...
+[36m[1mi  functions:[22m[39m generating the service identity for [1meventarc.googleapis.com[22m...
+[32m[1m+  functions:[22m[39m [1m.firebase\studio-5083940825-e26be\functions[22m source uploaded successfully
+[36m[1mi  hosting[studio-5083940825-e26be]:[22m[39m beginning deploy...
+[36m[1mi  hosting[studio-5083940825-e26be]:[22m[39m found 134 files in [1m.firebase\studio-5083940825-e26be\hosting[22m
+[36m[1mi  hosting:[22m[39m uploading new files [0/11] ([1m[32m0%[39m[22m)
+[36m[1mi  hosting:[22m[39m upload complete
+[32m[1m+  hosting[studio-5083940825-e26be]:[22m[39m file upload complete
+[36m[1mi  functions:[22m[39m updating Node.js 22 (2nd Gen) function [1mfirebase-frameworks-studio-5083940825-e26be:ssrstudio5083940825e26b(us-central1)[22m...
+[32m[1m+ [22m[39m [1m[32mfunctions[firebase-frameworks-studio-5083940825-e26be:ssrstudio5083940825e26b(us-central1)][39m[22m Successful update operation.
+[1mFunction URL[22m (firebase-frameworks-studio-5083940825-e26be:ssrstudio5083940825e26b(us-central1)): https://ssrstudio5083940825e26b-j4pmforxzq-uc.a.run.app
+[36m[1mi  hosting[studio-5083940825-e26be]:[22m[39m finalizing version...
+[32m[1m+  hosting[studio-5083940825-e26be]:[22m[39m version finalized
+[36m[1mi  hosting[studio-5083940825-e26be]:[22m[39m releasing new version...
+[32m[1m+  hosting[studio-5083940825-e26be]:[22m[39m release complete
+
+[32m[1m+ [22m[39m [1m[4mDeploy complete![24m[22m
+
+[1mProject Console:[22m https://console.firebase.google.com/project/studio-5083940825-e26be/overview
+[1mHosting URL:[22m https://studio-5083940825-e26be.web.app

@@ -1,0 +1,55 @@
+
+Title: Cloud Migration Checklist for On-Premise Databases
+
+## Introduction
+
+Migrating a critical on-premise database to the cloud is a significant undertaking that requires careful planning and execution. A successful migration can lead to improved scalability, reliability, and cost-efficiency. A poorly planned one can result in downtime, data loss, and unexpected costs. This checklist provides a comprehensive framework for planning and executing your database migration.
+
+## Phase 1: Assessment and Planning (Weeks 1-4)
+
+This is the most critical phase. Do not rush it.
+
+- **[ ] Define Business Drivers:** Why are you migrating? (e.g., reduce infrastructure cost, improve scalability, end-of-life hardware, enable new cloud-native services). A clear "why" will guide your decisions.
+- **[ ] Inventory Your Databases:** For each database, document:
+    - **Platform:** (e.g., Oracle, SQL Server, MySQL, PostgreSQL).
+    - **Version:** and any specific patch levels.
+    - **Size:** and projected growth rate.
+    - **Performance Metrics:** CPU, memory, IOPS usage (peak and average).
+    - **Dependencies:** Identify all applications and services that connect to the database. This is crucial and often underestimated.
+    - **Security & Compliance:** Note any data encryption, access controls, or regulatory requirements (e.g., HIPAA, PCI-DSS).
+
+- **[ ] Choose Your Migration Strategy (The "6 R's"):**
+    - **Rehost ("Lift and Shift"):** Move the database to a cloud VM (e.g., EC2, Azure VM) with minimal changes. Fastest but may not leverage cloud benefits.
+    - **Replatform ("Lift and Reshape"):** Move to a managed database service (e.g., AWS RDS, Azure SQL Database) but on the same database engine. Reduces operational overhead.
+    - **Refactor/Rearchitect:** Move to a cloud-native database (e.g., Amazon Aurora, Google Cloud Spanner). Requires application changes but offers the most cloud-native benefits.
+    - **Repurchase:** Move to a different product, typically a SaaS offering.
+    - **Retire:** Decommission the database if it's no longer needed.
+    - **Retain:** Keep the database on-premise for now (e.g., due to latency or compliance constraints).
+
+- **[ ] Select the Target Cloud Service:** Based on your strategy, choose the specific cloud service. Compare costs, features, and management overhead.
+- **[ ] Create a Detailed Project Plan:** Define timelines, milestones, team roles, and a communication plan.
+
+## Phase 2: Proof of Concept (PoC) and Testing (Weeks 5-8)
+
+- **[ ] Set Up Target Environment:** Provision the cloud infrastructure (VPC/VNet, subnets, security groups).
+- **[ ] Perform an Initial Data Migration:** Use a native tool (e.g., AWS DMS, Azure DMS) to migrate a subset of data to the PoC environment.
+- **[ ] Test Connectivity:** Reconfigure a non-production version of your application to connect to the new cloud database. Resolve any firewall, DNS, or credential issues.
+- **[ ] Conduct Performance Testing:** Run load tests to ensure the target database meets or exceeds the performance of your on-premise system. Test critical queries.
+- **[ ] Validate Functionality:** Have business users and QA teams test the application against the migrated database to ensure everything works as expected.
+
+## Phase 3: The Cutover (Execution Weekend)
+
+- **[ ] Finalize the Cutover Plan:** Document a step-by-step runbook for the migration event, including rollback procedures.
+- **[ ] Perform the Final Data Sync:** Perform a final, full data migration. For minimal downtime, this often involves an initial full load followed by ongoing change data capture (CDC) replication.
+- **[ ] Stop Application Services:** Halt all applications that write to the old database.
+- **[ ] Perform the Cutover:** Update application connection strings to point to the new cloud database. This is the critical moment.
+- **[ ] Restart Application Services:** Bring your applications back online.
+- **[ ] Perform Post-Migration Validation:**
+    - Run data validation scripts to ensure data integrity.
+    - Monitor application logs for any errors.
+    - Check database performance metrics in the cloud console.
+
+## Phase 4: Post-Migration (Week 9+)
+
+- **[ ] Decommission Old Hardware:** Once you are confident the migration is stable (typically after 1-2 weeks), you can decommission the on-premise database servers.
+- **[ ] Optimize for Cost and Performance:** The work isn't done. Continuously monitor your cloud database usage and right-size your instances, optimize queries, and configure auto-scaling to take full advantage of the cloud's elasticity and cost models.

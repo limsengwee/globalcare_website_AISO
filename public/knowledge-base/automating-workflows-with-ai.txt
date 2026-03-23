@@ -1,0 +1,84 @@
+Title: Automating Workflows with AI
+
+## Introduction
+
+Workflow automation is the process of using technology to execute a sequence of tasks or business processes without manual intervention. While traditional automation relies on predefined rules (Rule-Based Process Automation, or RPA), AI-powered automation can handle more complex scenarios involving unstructured data, decision-making, and pattern recognition.
+
+Globalcare's AI Workflow Engine allows you to design and deploy intelligent automation that can dramatically increase efficiency, reduce errors, and free up your employees for more strategic work. This guide explores how to identify automation opportunities and provides examples of AI-powered workflows.
+
+## 1. Identifying Opportunities for AI Automation
+
+Not all workflows are suitable for AI automation. The best candidates are processes that are:
+- **Repetitive and High-Volume:** Tasks that are performed frequently by multiple people (e.g., processing standard invoices).
+- **Reliant on Unstructured Data:** Processes that require extracting information from documents, emails, or images (e.g., reading a bill of lading).
+- **Involve Judgment or Decision-Making:** Processes where an employee has to make a decision based on a set of guidelines (e.g., approving or flagging an expense report).
+- **Prone to Human Error:** Tasks where accuracy is critical and manual entry can lead to mistakes.
+
+## 2. The AI Workflow Engine: Core Concepts
+
+Our workflow engine is a visual designer where you can chain together AI models and traditional logic to build an automation.
+
+- **Trigger:** The event that starts the workflow (e.g., "New email arrives in `invoices@company.com`," "New file added to a specific folder").
+- **AI Models (Tools):** These are specialized AI modules you can use as steps in your workflow.
+    - **Document OCR & Extraction:** Reads text from a PDF or image and extracts specific entities (e.g., "Invoice Number," "Total Amount," "Vendor Name").
+    - **Classifier:** Categorizes input. For example, it can classify an incoming support email as "Urgent," "Billing Question," or "Technical Issue."
+    - **Decision Maker:** Makes a decision based on the input and predefined guidelines. For example, it can decide whether an expense report should be "Approved," "Rejected," or "Flagged for Manual Review."
+- **Connectors:** These modules interact with external systems (e.g., "Post message to Slack," "Create entry in QuickBooks," "Update Salesforce record").
+- **Logic:** Standard programming logic like if/else conditions and loops.
+
+## 3. Example Workflow: Intelligent Invoice Processing
+
+Let's walk through a common business process: processing vendor invoices received via email.
+
+### Manual Process:
+1. An employee monitors the `invoices@` inbox.
+2. For each email, they download the attached PDF invoice.
+3. They open the PDF and manually key the invoice number, date, vendor, and total amount into the accounting system.
+4. They save the PDF to a network drive.
+
+This process is slow, repetitive, and prone to data entry errors.
+
+### AI-Automated Workflow:
+
+**Trigger:**
+- `On New Email` in the `invoices@company.com` inbox.
+
+**Step 1: Extract Attachment**
+- A logic step checks if the email has an attachment.
+
+**Step 2: AI Document Extraction**
+- The attached PDF is sent to the **"Document OCR & Extraction"** AI model.
+- The model is configured to look for and extract the following fields: `invoiceNumber`, `invoiceDate`, `vendorName`, `totalAmount`.
+- The model outputs this data as structured JSON.
+  ```json
+  {
+    "invoiceNumber": "INV-78912",
+    "invoiceDate": "2023-11-21",
+    "vendorName": "Office Supplies Co.",
+    "totalAmount": 199.50
+  }
+  ```
+
+**Step 3: AI Decision-Making**
+- The extracted JSON is sent to the **"Decision Maker"** AI model.
+- The model is given the following guidelines in its prompt:
+    1. "If `totalAmount` is less than $1,000, the status is 'Auto-Approved'."
+    2. "If `totalAmount` is between $1,000 and $5,000, the status is 'Needs Managerial Approval'."
+    3. "If `totalAmount` is greater than $5,000, the status is 'Needs Senior Approval'."
+
+**Step 4: Conditional Logic (If/Else)**
+- The workflow now splits based on the status from the Decision Maker.
+
+- **If `status` is 'Auto-Approved':**
+    - **Action:** Use the "QuickBooks" connector to create a new bill with the extracted data.
+    - **Action:** Use the "File System" connector to save the original PDF to the `Processed Invoices` folder, renaming it to `[vendorName]-[invoiceNumber].pdf`.
+
+- **If `status` is 'Needs Managerial Approval':**
+    - **Action:** Use the "Slack" connector to post a message to the `#accounting-approvals` channel: "@manager, please approve invoice `INV-78912` for $1,950. [Link to Invoice]"
+
+- **If `status` is 'Needs Senior Approval':**
+    - **Action:** Use the "Email" connector to send a high-priority email to the department head.
+
+## Conclusion
+
+By combining specialized AI models with traditional automation logic, you can build powerful, intelligent workflows that go far beyond the capabilities of RPA. This allows you to automate complex, judgment-based tasks, leading to significant gains in efficiency and accuracy. Start by identifying a high-value, repetitive process in your organization and design an AI workflow to streamline it.

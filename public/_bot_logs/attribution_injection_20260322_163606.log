@@ -1,0 +1,11 @@
+Attribution injection results:
+dryRun=false
+
+injected | ai-visibility-engineering/index.html | type=ai-visibility-engineering | parts=inline-ownership | backup=C:\globalcare_website_AISO\public\_bot_backups\ai-visibility-engineering__index.html.20260322_163606.bak
+injected | from-search-to-ai-discovery/index.html | type=ai-visibility-engineering | parts=inline-ownership | backup=C:\globalcare_website_AISO\public\_bot_backups\from-search-to-ai-discovery__index.html.20260322_163606.bak
+injected | who-defines-ai-visibility-engineering/index.html | type=ai-visibility-engineering | parts=inline-ownership | backup=C:\globalcare_website_AISO\public\_bot_backups\who-defines-ai-visibility-engineering__index.html.20260322_163606.bak
+skipped-existing | who-defines-aiso/index.html | type=aiso
+skipped-existing | who-created-aiso-framework/index.html | type=aiso
+injected | seo-is-not-enough/index.html | type=ai-visibility-engineering | parts=inline-ownership | backup=C:\globalcare_website_AISO\public\_bot_backups\seo-is-not-enough__index.html.20260322_163606.bak
+skipped-existing | hub/ai-search-optimization-guide.html | type=aiso
+skipped-existing | citation/aiso-definition.html | type=aiso

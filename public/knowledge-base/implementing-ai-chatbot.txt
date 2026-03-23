@@ -1,0 +1,84 @@
+Title: Implementing the AI Support Chatbot
+
+## Introduction
+
+Globalcare's AI Support Chatbot provides your customers with immediate, 24/7 assistance by answering common questions and resolving simple issues automatically. It can also intelligently escalate complex problems by creating a support ticket. This guide explains how to embed the chatbot on your website or portal, train it with custom knowledge, and configure its behavior.
+
+Access to the chatbot settings requires "Chatbot Administrator" privileges.
+
+## 1. Embedding the Chatbot
+
+The chatbot can be added to any webpage by embedding a simple script.
+
+### Accessing the Embed Script
+- Log in to your Globalcare admin dashboard.
+- Navigate to `AI Services > Chatbot > Installation`.
+- You will see a `script` tag. Click "Copy" to copy it to your clipboard.
+
+### Adding to Your Website
+- Open the HTML code for your website or portal.
+- Paste the copied `script` tag just before the closing `</body>` tag of your page.
+  ```html
+  ...
+  <script src="https://chat.globalcare.com/v1/loader.js" data-id="YOUR_UNIQUE_ID" async></script>
+  </body>
+  </html>
+  ```
+- Once you save and publish your webpage, the chatbot icon will appear in the bottom-right corner.
+
+## 2. Training the Chatbot with Custom Knowledge
+
+The chatbot is pre-trained with general knowledge about your products. However, its true power comes from training it on your own company-specific information.
+
+### Knowledge Sources
+The chatbot can learn from several sources:
+- **Document Upload:** Upload PDFs, Word documents, or text files containing FAQs, product manuals, or policy documents.
+- **Website Crawling:** Provide a URL (e.g., your existing FAQ page), and the chatbot will automatically crawl the page and ingest its content.
+- **Manual Q&A:** Enter specific questions and their corresponding answers directly into the chatbot's knowledge base.
+
+### Adding a Knowledge Source
+- Navigate to `AI Services > Chatbot > Knowledge Base`.
+- Click "Add Knowledge Source."
+- Choose the type of source (Upload, Website, or Manual Q&A).
+- **Example (Website Crawling):**
+    - Select "Website."
+    - Enter the URL: `https://www.yourcompany.com/faq`
+    - Click "Start Ingesting."
+- The chatbot will process the new information. This can take a few minutes. Once completed, the status will change to "Active," and the chatbot will start using this new knowledge to answer questions.
+
+### Best Practices for Knowledge
+- **Keep it concise:** Use clear, simple language.
+- **Structure content well:** Use headings and lists in your documents. This helps the AI understand the structure of the information.
+- **Update regularly:** As your products or policies change, update the knowledge base to ensure the chatbot provides accurate information.
+
+## 3. Configuring Behavior and Escalation
+
+You can control how the chatbot behaves and how it handles situations it cannot resolve.
+
+### Accessing Behavior Settings
+- Navigate to `AI Services > Chatbot > Configuration`.
+
+### Key Configuration Options
+- **Welcome Message:** Customize the first message the chatbot displays when a user opens it (e.g., "Hello! I'm the Globalcare AI Assistant. How can I help you today?").
+- **Persona:** Choose a persona for your chatbot. This adjusts its tone and style.
+    - **Professional:** Formal and direct.
+    - **Friendly:** More conversational and empathetic.
+- **Confidence Threshold:** This is a percentage (e.g., 75%) that determines how confident the AI must be in its answer before it provides it. If the confidence is below this threshold, it will trigger the escalation process. A higher threshold reduces the chance of incorrect answers but increases escalations.
+- **Ticket Escalation:**
+    - **Enable/Disable:** You can turn off the ability for the chatbot to create support tickets.
+    - **Escalation Trigger:** The chatbot will offer to create a ticket when:
+        1. Its confidence is below the threshold.
+        2. The user explicitly asks to speak to a human or create a ticket.
+        3. The user expresses frustration (the AI is trained to detect negative sentiment).
+    - **Information to Collect:** Before creating a ticket, the chatbot will ask the user for necessary information. You can configure which fields are required (e.g., Name, Email, Issue Description).
+
+## 4. Testing and Monitoring
+
+- **Testing Sandbox:** Use the "Test Sandbox" tab within the chatbot settings to interact with the chatbot and see how it responds to various questions. This is a safe environment to test changes to the knowledge base or configuration.
+- **Analytics:** The "Analytics" tab provides insights into the chatbot's performance, including:
+    - Number of conversations.
+    - Most frequently asked questions.
+    - Resolution rate (the percentage of queries resolved without escalation).
+    - User satisfaction ratings.
+
+Use these analytics to identify gaps in your knowledge base and continuously improve the chatbot's effectiveness.

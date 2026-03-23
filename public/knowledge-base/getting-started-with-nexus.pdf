@@ -1,0 +1,74 @@
+
+Title: Getting Started with Nexus Integration Hub
+
+## 1. Introduction
+
+Welcome to the Nexus Integration Hub! Nexus is an enterprise-grade middleware platform that simplifies integration by connecting disparate systems, applications, and data sources through a powerful, low-code interface. This guide will walk you through your first login, the layout of the dashboard, and how to create your first simple integration workflow.
+
+## 2. Initial Login and Dashboard Overview
+
+- **Logging In:** Access the Nexus Hub URL provided by your administrator (e.g., `https://nexus.yourcompany.com`). Use the credentials provided to you. On your first login, you will be prompted to change your password and set up multi-factor authentication (MFA).
+
+- **The Dashboard:** The main dashboard provides a high-level overview of your integration environment. Key sections include:
+    - **Workflow Status:** Shows the number of successful and failed workflow runs over the last 24 hours.
+    - **Connector Health:** Displays the status of all configured connections to external systems (e.g., Salesforce, SAP, on-premise databases). A green light indicates a healthy connection.
+    - **Recent Activity:** A real-time log of events, such as workflow executions and user logins.
+    - **Navigation Menu:** On the left, you'll find links to the major sections of the Hub: `Workflows`, `Connectors`, `Security`, and `Logs`.
+
+## 3. Creating Your First Workflow: A Step-by-Step Guide
+
+Our goal is to create a simple workflow that triggers when a new "Opportunity" is marked as "Closed Won" in Salesforce, and then sends a notification to a Slack channel.
+
+**Step 1: Configure Your Connectors**
+
+Before building the workflow, we need to establish a connection to Salesforce and Slack.
+
+1.  Navigate to the `Connectors` page.
+2.  Click `Add New Connector`.
+3.  Select `Salesforce` from the list. Give the connection a name (e.g., `Salesforce-Prod`). You will be redirected to a Salesforce login page to authorize the connection via OAuth 2.0.
+4.  Repeat the process, this time selecting `Slack`. You will need to provide an OAuth token from a Slack App you've configured in your workspace.
+
+**Step 2: Create a New Workflow**
+
+1.  Navigate to the `Workflows` page and click `Create New Workflow`.
+2.  Give your workflow a name, such as "Salesforce Closed-Won to Slack".
+
+**Step 3: Define the Trigger**
+
+The trigger is the event that starts the workflow.
+
+1.  In the workflow designer, click on the "Trigger" node.
+2.  In the configuration panel on the right, select the `Salesforce-Prod` connector.
+3.  Choose the trigger event: `On Record Change`.
+4.  Specify the SObject Type: `Opportunity`.
+5.  Add a filter condition: `StageName` equals `Closed Won`. This ensures the workflow only runs when an opportunity is won.
+
+**Step 4: Add an Action**
+
+The action is what the workflow does after it's triggered.
+
+1.  Click the `+` icon below the trigger node to add a new step.
+2.  Select `Action` from the menu.
+3.  In the configuration panel, select the `Slack` connector.
+4.  Choose the action: `Post Message to Channel`.
+5.  Specify the `Channel ID` for the sales notification channel.
+
+**Step 5: Map the Data**
+
+Now, we'll tell the Slack action what message to send.
+
+1.  In the `Message` field of the Slack action, you can type a message and include data from the Salesforce trigger.
+2.  The data from the trigger is available in the "Data Pills" panel. These are variables representing the fields of the Salesforce Opportunity.
+3.  Craft your message, dragging and dropping data pills into the text. For example:
+    > :tada: New Deal Closed! :tada:
+    > *Opportunity Name:* `[Opportunity Name]`
+    > *Account:* `[Account Name]`
+    > *Amount:* `[Amount]`
+    > *Owner:* `[Owner Name]`
+
+**Step 6: Activate and Test**
+
+1.  Click the `Save` button in the top right.
+2.  Toggle the `Inactive` switch to `Active`.
+
+Your workflow is now live! Go to Salesforce, close an opportunity as "won," and you should see the notification appear in your designated Slack channel within moments. You can view the execution log for your workflow on the `Logs` page in the Hub.

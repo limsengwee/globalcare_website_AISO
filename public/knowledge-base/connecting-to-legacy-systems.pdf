@@ -1,0 +1,53 @@
+
+Title: Connecting to Legacy Systems (e.g., AS/400, Mainframes)
+
+## Introduction
+
+Many enterprises rely on legacy systems, such as IBM i (AS/400) and mainframes (z/OS), to run their core business operations. These systems are often highly reliable and contain decades of critical business logic. The challenge is to integrate these "systems of record" with modern, agile "systems of engagement" (web portals, mobile apps, and cloud services). This guide details strategies for bridging this gap using Globalcare's proprietary connectors and integration patterns.
+
+## The Challenge of Legacy Integration
+
+Legacy systems present unique integration challenges:
+- **Proprietary Protocols:** They often use non-HTTP protocols like CICS, IMS, or native database protocols.
+- **Archaic Data Formats:** Data may be stored in formats like EBCDIC, packed decimals, or fixed-length copybooks, which are not native to modern systems that expect UTF-8 and JSON.
+- **Lack of Modern APIs:** These systems were not designed with a service-oriented architecture in mind.
+- **Security Models:** They often have their own security managers (e.g., RACF, ACF2) that need to be integrated with modern identity providers.
+
+## Strategy 1: The API Abstraction Layer
+
+The most effective strategy is to create a modern API abstraction layer that sits in front of the legacy system. This layer exposes legacy functions as standard, well-documented RESTful web services. This decouples the modern applications from the complexity of the legacy backend.
+
+**How Globalcare Connectors Work:**
+
+Our proprietary connectors act as the bridge within this abstraction layer. They handle the three key challenges of legacy integration:
+
+1.  **Protocol Transformation:** The connector "speaks" the native language of the legacy system. For example, it can interact with a CICS transaction on a mainframe or call an RPG program on an IBM i system. It receives requests from the modern world via standard HTTP/S.
+
+2.  **Data Transformation:** The connector automatically handles the conversion of data formats. It can:
+    - Translate JSON payloads into the format expected by the legacy program (e.g., a COBOL copybook).
+    - Convert character encoding from UTF-8 to EBCDIC and back.
+    - Handle complex data types like packed decimals.
+
+3.  **Security Federation:** The connector can integrate with the legacy security manager. It can take a modern token (like a JWT) from an API call, validate it, and then use it to assert an identity within the legacy system's security context, ensuring a seamless and secure end-to-end transaction.
+
+## Implementation Steps
+
+**1. Identify the Business Function:** Determine the specific legacy function you need to expose. For example, "Get Customer Details," "Check Inventory Level," or "Submit a Purchase Order."
+
+**2. Configure the Connector:**
+- In the Globalcare Integration Hub, select the appropriate connector for your target system (e.g., "Mainframe CICS Connector" or "IBM i RPG Program Call Connector").
+- **Define the Endpoint:** Configure the HTTP endpoint for your new API (e.g., `POST /api/v1/inventory/check`).
+- **Map the Data:** Use our visual data mapping tool to map the fields from the incoming JSON request to the parameters of the legacy program's copybook. The tool allows you to drag and drop fields and define transformation rules without writing code.
+    - *Example:* Map `request.body.productSku` (a JSON string) to `INVENTORY-PGM.PRODUCT-ID` (a PIC X(10) EBCDIC field).
+- **Configure Security:** Link the API endpoint to a security policy. Configure the connector to pass authentication credentials to the legacy security manager.
+
+**3. Deploy and Test:**
+- Deploy the new API to a development environment.
+- Use our built-in testing tools or a standard API client like Postman to send test requests.
+- The Integration Hub provides detailed logging, allowing you to see the transformed request being sent to the legacy system and the raw response coming back, which is invaluable for troubleshooting.
+
+## Best Practices
+
+- **Expose Business Services, Not Screens:** Don't just "scrape" a 3270 terminal screen. Instead, call the underlying business logic programs directly. This is more efficient and less brittle.
+- **Keep it Granular:** Expose discrete business functions as individual API endpoints. This follows the microservices principle and makes the APIs more reusable.
+- **Implement a Caching Layer:** For legacy data that doesn't change frequently (e.g., a product catalog), implement a caching layer in front of the API to reduce the load on the mainframe and improve response times.

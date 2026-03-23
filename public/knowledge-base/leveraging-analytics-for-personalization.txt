@@ -1,0 +1,79 @@
+Title: Leveraging Analytics for Personalized Content
+
+## Introduction
+
+Personalization is key to modern customer engagement. Delivering content and recommendations tailored to a user's specific interests and behavior can dramatically increase engagement, satisfaction, and loyalty. Globalcare's Customer Engagement solutions include a built-in analytics suite and an AI-powered personalization engine to make this possible.
+
+This guide explains how to use the analytics suite to understand your users and how to configure the personalization engine to deliver relevant experiences.
+
+## 1. Understanding the Analytics Dashboard
+
+The Analytics Dashboard provides a comprehensive view of user activity on your client portal.
+
+### Accessing the Dashboard
+- Log in with an administrator account.
+- Navigate to `Admin Settings > Analytics & Personalization > Dashboard`.
+
+### Key Metrics and Reports
+- **User Activity:** Track key metrics like daily/monthly active users, session duration, and bounce rate.
+- **Content Engagement:** See which pages, articles, and features are most popular. This report shows page views, time on page, and interaction rates.
+- **Search Analytics:** View the most common search terms. This is a valuable source of insight into what your users are looking for and what content you might be missing.
+- **User Segmentation:** The dashboard automatically segments users based on their behavior (e.g., "High Engagement Users," "Users Interested in Product X").
+
+## 2. Segmenting Your Audience
+
+Segmentation is the process of grouping users based on shared characteristics. This is the foundation of effective personalization.
+
+### Automatic Segmentation
+As mentioned, the system creates several useful segments automatically based on behavior.
+
+### Creating a Custom Segment
+You can create more granular segments based on a combination of user attributes and behavior.
+- Navigate to `Analytics & Personalization > Segments`.
+- Click "Create New Segment."
+- **Example: "Managers Interested in AI"**
+    - **Condition 1 (Attribute):** `User Role` `is equal to` `Manager`.
+    - **Condition 2 (Behavior):** `Has viewed page` `where URL contains` `/products/custom-ai-solutions`.
+    - **Condition 3 (Behavior):** `Has searched for term` `containing` `AI`.
+- Give the segment a name and save it. The system will now automatically add users who meet these criteria to this segment.
+
+## 3. Configuring the Personalization Engine
+
+The personalization engine uses these segments to deliver targeted content.
+
+### Recommendation Widgets
+The primary mechanism for personalization is the "Personalized Recommendations" widget that can be added to the client portal dashboard.
+
+### Creating a Personalization Campaign
+A campaign defines what content is shown to a specific user segment.
+- Navigate to `Analytics & Personalization > Campaigns`.
+- Click "Create New Campaign."
+
+- **Step 1: Choose a Segment**
+    - Select the user segment you want to target from the dropdown menu (e.g., "Managers Interested in AI").
+
+- **Step 2: Select Content to Recommend**
+    - You can recommend various types of content:
+        - **Knowledge Base Articles:** Select specific articles that would be relevant to this segment. For our example, you might select "Introduction to AI Agent Development."
+        - **Products/Solutions:** Link directly to a product page.
+        - **Custom Content:** Create a custom "card" with a title, description, and link. This is useful for announcements or promoting events.
+          - *Example Custom Content:*
+            - **Title:** "Webinar: AI in the Enterprise"
+            - **Description:** "Join our upcoming webinar to learn how to leverage AI for business growth."
+            - **Link:** `https://...`
+
+- **Step 3: Configure Widget Display**
+    - **Widget Title:** Customize the title of the recommendation widget for this segment (e.g., "AI Resources for You").
+    - **Priority:** If a user belongs to multiple segments with active campaigns, the priority determines which campaign's content is shown.
+
+- **Step 4: Activate Campaign**
+    - Save and activate the campaign.
+
+Now, when a user who is a manager and has shown interest in AI logs into the portal, they will see a "Personalized Recommendations" widget titled "AI Resources for You," containing links to the specific content you selected. Users not in this segment will not see this widget (unless they are part of another campaign).
+
+## 4. Measuring Success
+
+- **A/B Testing:** For large segments, you can create an A/B test campaign. Half the users will see the personalized content, and the other half will not. The system will then measure the difference in engagement (e.g., click-through rate, time on site) between the two groups.
+- **Campaign Performance:** The Analytics Dashboard shows the performance of each campaign, including impressions (how many people saw the recommendations) and click-through rate.
+
+By using this cycle of **analyzing** user behavior, **segmenting** your audience, **personalizing** their experience, and **measuring** the results, you can create a dynamic and highly engaging client portal that delivers the right information to the right user at the right time.

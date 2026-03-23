@@ -1,0 +1,69 @@
+
+Title: Customizing Your Client Portal
+
+## Introduction
+
+The Globalcare Client Portal is a powerful tool for customer engagement, providing a secure, self-service channel for your clients to manage their accounts, access services, and interact with your business. This guide provides an overview of how to customize the portal to match your brand and tailor the user experience to your specific business needs.
+
+## 1. Branding and Theming
+
+A consistent brand experience builds trust. The client portal allows for extensive white-labeling.
+
+**To customize the look and feel:**
+
+1.  **Navigate to the Admin Dashboard:** Log in with an administrator account and go to `Portal Settings > Theming`.
+2.  **Upload Your Logo:** Replace the Globalcare logo with your own company logo. A high-resolution PNG with a transparent background is recommended.
+3.  **Set Your Color Palette:**
+    - **Primary Color:** Used for buttons, active links, and key highlights. This should be your main brand color.
+    - **Secondary Color:** Used for secondary actions and backgrounds.
+    - **Accent Color:** Used for notifications and special callouts.
+    Use the color picker or enter hex codes to precisely match your brand guidelines.
+4.  **Choose Your Fonts:** Select from a curated list of professional, web-safe fonts for body text and headlines.
+
+## 2. Configuring User Roles and Permissions
+
+Not all users need access to the same information or functionality. The portal has a flexible role-based access control (RBAC) system.
+
+**Default Roles:**
+- **Admin:** Can access all settings, manage users, and view all data.
+- **Manager:** Can view all data for their assigned organization but cannot change portal settings. Can manage standard users within their organization.
+- **User:** Can only view data and access features related to their own account.
+
+**Creating a Custom Role:**
+
+1.  Go to `Portal Settings > Roles & Permissions`.
+2.  Click "Create New Role."
+3.  Give the role a name (e.g., "Billing Contact," "Technical Contact").
+4.  Use the permissions checklist to grant access to specific modules and actions. For example, a "Billing Contact" role might have "View and Pay Invoices" permission but not "View Technical Support Tickets."
+
+When inviting a new user to the portal, you can then assign them the appropriate role.
+
+## 3. Customizing the Dashboard with Widgets
+
+The user dashboard is the first thing your clients see when they log in. You can customize it to display the most relevant information for them.
+
+**Available Widgets:**
+- **Recent Activity:** A feed of recent events, such as new invoices, support ticket updates, or new documents.
+- **Key Metrics:** Display important numbers at a glance (e.g., "Open Invoices," "Active Services," "Unread Messages").
+- **Quick Links:** A customizable list of links to frequently used features or external resources.
+- **Announcements:** A widget for posting important news or maintenance notifications.
+- **Custom HTML Widget:** For advanced customization, you can create a widget using your own HTML and CSS to display unique content or embed functionality from another system.
+
+**To configure the dashboard:**
+
+1.  Go to `Portal Settings > Dashboard Layout`.
+2.  You can define different dashboard layouts for different user roles. Select the role you want to configure.
+3.  Drag and drop widgets from the "Available Widgets" panel onto the dashboard grid. You can resize them and rearrange them as needed.
+4.  Click on a widget to configure its specific settings (e.g., which metrics to show in the Key Metrics widget).
+
+## 4. Setting Up Automated Notifications
+
+Keep your users informed by configuring automated email notifications for key events.
+
+1.  Navigate to `Portal Settings > Notifications`.
+2.  You will see a list of available event triggers, such as:
+    - A new invoice is created.
+    - A support ticket is updated by your team.
+    - A new document is shared with the user.
+    - A user's password is about to expire.
+3.  For each trigger, you can enable or disable the notification and edit the email template. Use the template editor to customize the subject and body of the email. You can use placeholders (e.g., `{{user.name}}`, `{{invoice.number}}`) to personalize the message.

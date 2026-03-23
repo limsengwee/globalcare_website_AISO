@@ -1,0 +1,91 @@
+Title: Introduction to AI Agent Development
+
+## Introduction
+
+An AI Agent is an autonomous entity that perceives its environment, makes decisions, and takes actions to achieve specific goals. Unlike simple chatbots that follow a script, AI agents can reason, use tools, and adapt their strategy to handle complex, multi-step tasks. Globalcare's AI platform provides the framework and tools to build, test, and deploy sophisticated AI agents tailored to your business needs.
+
+This guide provides a high-level introduction to the agent lifecycle and the core concepts of building an agent on our platform.
+
+## 1. The Agent Lifecycle
+
+Developing an agent follows a clear lifecycle:
+1.  **Goal Definition:** Clearly define what the agent is supposed to achieve.
+2.  **Tool Definition:** Identify and build the "tools" (functions or APIs) the agent can use to interact with its environment.
+3.  **Prompt Engineering:** Instruct the agent on its personality, how to reason, and when to use its tools.
+4.  **Testing & Evaluation:** Rigorously test the agent's performance in a sandboxed environment.
+5.  **Deployment & Monitoring:** Deploy the agent and monitor its real-world performance.
+
+## 2. Goal Definition
+
+This is the most critical step. A well-defined goal is specific, measurable, and unambiguous.
+
+- **Bad Goal:** "Manage customer support." (Too vague)
+- **Good Goal:** "Act as a level-1 customer support agent. First, attempt to answer user questions by searching the knowledge base. If the user's question cannot be answered or if the user is frustrated, collect the user's name, email, and a summary of the issue, then create a support ticket in the Zendesk system."
+
+This good goal clearly defines the agent's role, its primary strategy (use a tool), its fallback strategy (use another tool), and the conditions for switching between them.
+
+## 3. Tool Definition
+
+Tools are the agent's "hands and eyes." They are functions that the agent can decide to call to get information or perform an action. On the Globalcare platform, a tool is essentially a well-described function.
+
+### Example: Defining a "Knowledge Base Search" Tool
+```javascript
+// This is a simplified representation of how a tool is defined in our system.
+ai.defineTool({
+  name: "searchKnowledgeBase",
+  description: "Searches the company's knowledge base for articles relevant to a user's query. Use this first to try and answer any user question.",
+  inputSchema: z.object({
+    query: z.string().describe("The user's question or search term.")
+  }),
+  outputSchema: z.object({
+    results: z.array(z.string()).describe("A list of relevant article summaries.")
+  }),
+  // The actual function implementation would go here.
+  async (input) => { /* ... search logic ... */ }
+});
+```
+The `name` and `description` are crucial. The agent's underlying Large Language Model (LLM) uses this text to understand what the tool does and when it should be used.
+
+### Example: Defining a "Ticket Creation" Tool
+```javascript
+ai.defineTool({
+  name: "createSupportTicket",
+  description: "Creates a new support ticket in the Zendesk system. Use this when the user's issue cannot be resolved with a knowledge base search or when the user is explicitly asking for human help.",
+  inputSchema: z.object({
+    userName: z.string(),
+    userEmail: z.string(),
+    issueSummary: z.string()
+  }),
+  outputSchema: z.object({
+    ticketId: z.string().describe("The ID of the newly created ticket.")
+  }),
+  // The actual function implementation would go here.
+  async (input) => { /* ... API call to Zendesk ... */ }
+});
+```
+
+## 4. Prompt Engineering: Instructing the Agent
+
+The prompt is the set of core instructions given to the agent. It defines its personality, its goals, and how it should approach problems.
+
+An effective prompt includes:
+- **Persona:** "You are a helpful and friendly level-1 support agent for Globalcare."
+- **Goal:** "Your goal is to resolve user issues efficiently. Your primary directive is to use the `searchKnowledgeBase` tool to find an answer."
+- **Rules/Constraints:** "If you cannot find an answer, or if the user expresses frustration, do not apologize excessively. Instead, state that you need to escalate the issue and immediately use the `createSupportTicket` tool. You must collect the user's name, email, and a summary of the issue before calling this tool."
+- **Tool List:** The prompt implicitly includes the list of tools available to the agent.
+
+## 5. Testing and Deployment
+
+### The Sandbox
+The agent development environment includes a "Sandbox." This is an interactive chat interface where you can play the role of the user and interact with your agent. The sandbox shows you the agent's "thoughts" in real time:
+- Which tool it is considering.
+- What input it is passing to the tool.
+- The output it receives from the tool.
+- How it formulates its final response to the user based on the tool's output.
+
+This is essential for debugging and refining your prompt and tool descriptions.
+
+### Deployment
+Once you are satisfied with the agent's performance in the sandbox, you can deploy it with a single click. When deployed, the agent can be integrated into various channels, such as a web-based chatbot, a Slack bot, or an email automation workflow.
+
+AI Agent development is an iterative process. By clearly defining goals, creating robust tools, and carefully crafting instructions, you can build powerful autonomous agents that streamline business processes and enhance customer experiences.

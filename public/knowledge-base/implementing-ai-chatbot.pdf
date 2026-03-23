@@ -1,0 +1,64 @@
+
+Title: Implementing the AI Support Chatbot
+
+## Introduction
+
+The Globalcare AI Support Chatbot provides instant, 24/7 first-line support to your customers, answering common questions and resolving issues automatically. When necessary, it can intelligently escalate issues and create support tickets. This guide walks through the process of embedding the chatbot on your website, training it with custom knowledge, and configuring its behavior.
+
+## 1. Embedding the Chatbot on Your Website
+
+Adding the chatbot to your website or client portal is as simple as embedding a small JavaScript snippet.
+
+1.  **Navigate to the Chatbot Settings:** From the Admin Dashboard, go to `Chatbot > Installation`.
+2.  **Configure Appearance:** Before generating the script, you can customize the chatbot's appearance to match your brand.
+    - **Launcher Icon:** Choose an icon and color for the chatbot launcher button.
+    - **Header:** Customize the title and color of the chat window header.
+    - **Bot Avatar:** Upload an avatar for the chatbot to give it more personality.
+3.  **Generate the Script:** Click `Generate Script`.
+4.  **Copy and Paste:** Copy the generated `<script>` tag and paste it just before the closing `</body>` tag on every page of your website where you want the chatbot to appear.
+
+Once embedded, the chatbot launcher icon will appear in the bottom-right corner of your site.
+
+## 2. Training the Chatbot with a Custom Knowledge Base
+
+The chatbot's power comes from its ability to learn from your specific company information. You can train it by providing a custom knowledge base.
+
+**Sources of Knowledge:**
+The chatbot can ingest information from several sources:
+- **Direct Text Input:** You can write or paste short question-and-answer pairs directly into the training interface. This is good for simple FAQs.
+- **Document Upload:** Upload existing documentation like PDFs, Word documents, or text files. The chatbot will process these documents and make the information available for answering questions. This is the most powerful method.
+- **Website URL:** Provide a URL to a webpage (like a blog post or an existing FAQ page), and the chatbot will scrape and index its content.
+
+**How to Train:**
+
+1.  Navigate to `Chatbot > Knowledge Base`.
+2.  Click `Add Source`.
+3.  Choose your source type (e.g., `Upload Document`).
+4.  Upload your file or provide the URL.
+5.  The chatbot will begin processing the source. This may take a few minutes for large documents. Once complete, its status will change to "Learned."
+
+**Best Practices for Training Documents:**
+- **Be Clear and Concise:** Use clear headings, short paragraphs, and simple language.
+- **Structure is Key:** Well-structured documents with a logical hierarchy (titles, headings, bullet points) are easier for the AI to understand.
+- **Keep it Focused:** Each document should cover a specific topic. Avoid creating massive, multi-topic documents.
+
+## 3. Configuring Intents and Escalation
+
+An "intent" is a goal the user has, like "asking for a refund" or "reporting a bug." You can configure the chatbot to recognize specific intents and take special actions.
+
+**Example: Configuring a "Bug Report" Intent**
+
+1.  Navigate to `Chatbot > Intents` and click `Create New Intent`.
+2.  **Name:** Give it a name, e.g., "User is reporting a bug."
+3.  **Training Phrases:** Provide examples of what a user might say, such as:
+    - "Something is broken."
+    - "I'm getting an error message."
+    - "The app crashed."
+    - "I think there's a bug."
+4.  **Action: Configure Ticket Escalation:**
+    - Select the action `Create Support Ticket`.
+    - This will open the ticket configuration form. Here, you can define what information the chatbot should collect from the user before creating the ticket.
+    - **Collect Information:** Add fields for the user to fill out, such as "What steps did you take before the error occurred?" or "Can you provide the exact error message?". You can mark fields as required.
+    - **Set Ticket Properties:** You can automatically set properties on the ticket that is created, such as setting the `Category` to "Technical Issue" and the `Priority` to "High."
+
+Now, when a user's message matches the "Bug Report" intent, the chatbot will stop trying to answer from the knowledge base and instead initiate the ticket creation workflow, asking the user for the specific information you configured. Once collected, it will create a ticket in your support system and provide the user with the ticket number.

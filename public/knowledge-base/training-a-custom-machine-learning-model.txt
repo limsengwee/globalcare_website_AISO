@@ -1,0 +1,66 @@
+Title: Training a Custom Machine Learning Model
+
+## Introduction
+
+While Globalcare's platform provides a suite of pre-trained AI models for common tasks like document extraction and classification, your business may have unique challenges that require a bespoke machine learning (ML) solution. Our integrated ML Workbench provides a guided environment for data scientists and developers to prepare data, select an architecture, and train a custom model tailored to your specific needs.
+
+This technical guide provides a high-level overview of the custom model training process. It assumes a basic understanding of machine learning concepts.
+
+## 1. Define the Business Problem
+
+Before any technical work begins, clearly define the problem you are trying to solve and the desired outcome.
+- **What are you trying to predict?** This will determine the type of ML problem.
+    - **Classification:** Predicting a category (e.g., "Is this transaction fraudulent or not?", "Is this customer likely to churn or not?").
+    - **Regression:** Predicting a numerical value (e.g., "What will be the sales volume for next quarter?", "What is the optimal price for this product?").
+    - **Clustering:** Grouping similar items together without predefined labels (e.g., "What are our main customer segments?").
+
+- **How will the model's output be used?** This will inform the requirements for latency and accuracy.
+- **What data is available?** The quality and quantity of your data will be the single biggest determinant of your model's success.
+
+## 2. The ML Workbench: A Step-by-Step Process
+
+The ML Workbench guides you through the five key stages of the model development lifecycle.
+
+### Stage 1: Data Preparation and Ingestion
+- **Connect to Data Source:** Use a connector to pull data from your data lake, data warehouse, or other databases into the workbench.
+- **Exploratory Data Analysis (EDA):** The workbench provides an integrated Jupyter-style notebook environment. Use standard libraries like Pandas and Matplotlib to explore your dataset.
+    - Check for missing values.
+    - Identify outliers.
+    - Understand the distribution of your data.
+- **Feature Engineering:** Create new features from your existing data that might improve model performance. For example, if you have a `transaction_timestamp`, you can engineer features like `day_of_week` or `hour_of_day`.
+- **Data Splitting:** The workbench will automatically split your data into three sets:
+    - **Training Set (70%):** Used to train the model.
+    - **Validation Set (15%):** Used to tune the model's hyperparameters during training.
+    - **Test Set (15%):** Held back and used only once, at the very end, to provide an unbiased evaluation of the final model's performance.
+
+### Stage 2: Model Architecture Selection
+- The workbench provides a library of pre-built, state-of-the-art model architectures.
+- **For Tabular Data (Classification/Regression):** We recommend starting with a Gradient Boosting model (like XGBoost or LightGBM) as it typically provides the best performance for structured, tabular data.
+- **For Image Data:** Convolutional Neural Networks (CNNs) like ResNet or EfficientNet.
+- **For Text Data:** Transformer-based models like BERT.
+- You can select an architecture and then configure its parameters (e.g., number of layers, learning rate).
+
+### Stage 3: Model Training
+- **Start a Training Job:** Configure your training job.
+    - **Target Variable:** The column in your dataset that you are trying to predict.
+    - **Features:** The columns the model should use to make its prediction.
+    - **Compute Resources:** Select the type and number of GPUs/CPUs to use for training.
+- **Monitor Training:** The workbench provides a real-time dashboard to monitor the training process. You can track key metrics like:
+    - **Loss:** A measure of the model's error. This should decrease over time.
+    - **Accuracy (for classification):** The percentage of correct predictions on the validation set. This should increase over time.
+- **AutoML:** For standard problems, you can use the "AutoML" feature, which will automatically test multiple model architectures and hyperparameter combinations to find the best-performing model for your dataset.
+
+### Stage 4: Model Evaluation
+- Once training is complete, the model is automatically evaluated against the held-back **Test Set**.
+- The evaluation report provides a comprehensive breakdown of the model's performance:
+    - **For Classification:** Confusion matrix, precision, recall, F1-score, and ROC curve.
+    - **For Regression:** Mean Absolute Error (MAE), Root Mean Square Error (RMSE), and R-squared.
+- **Model Explainability:** The report also includes explainability metrics (e.g., SHAP values) that show which features had the most impact on the model's predictions. This is crucial for understanding *why* your model is making the decisions it is.
+
+### Stage 5: Model Deployment
+- If you are satisfied with the model's performance, you can deploy it with a single click.
+- **Deployment Options:**
+    - **As a Real-time API Endpoint:** The workbench will package your model and deploy it as a secure, scalable REST API. You can call this API from any application to get live predictions.
+    - **As a Batch Prediction Job:** The deployed model can be used as a step in the AI Workflow Engine to make predictions on large datasets on a schedule.
+
+By providing a guided, integrated environment, the ML Workbench abstracts away much of the complex infrastructure setup (MLOps), allowing your data science team to focus on what they do best: building and training high-performance machine learning models that solve real business problems.

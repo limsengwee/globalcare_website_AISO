@@ -1,0 +1,76 @@
+Title: Connecting to Legacy Systems (e.g., AS/400, Mainframes)
+
+## Introduction
+
+Many enterprises rely on mission-critical legacy systems, such as IBM i (AS/400) and mainframes, which house invaluable data and business logic. Integrating these robust platforms with modern applications is a common challenge. Globalcare's Nexus Integration Hub provides a suite of proprietary connectors and a strategic framework to bridge this gap, enabling seamless data exchange and workflow modernization without disrupting core operations.
+
+This guide outlines the strategies and steps for connecting to these legacy environments.
+
+## 1. Understanding the Challenge
+
+Legacy systems often use different communication protocols and data formats than modern applications. Key challenges include:
+- **Protocol Mismatches:** Legacy systems might use protocols like SNA or TCP/IP socket communication, whereas modern systems use REST APIs and JSON.
+- **Data Formats:** Data may be stored in EBCDIC format, in fixed-width files, or in non-relational databases like DB2/400.
+- **Security Models:** Authentication and authorization can be tightly coupled to the system (e.g., RACF on mainframes) and may not support modern standards like OAuth 2.0.
+
+## 2. Globalcare's Connector Strategy
+
+Our approach is to use specialized connectors that act as translators between the legacy and modern worlds.
+
+### The Legacy System Connector
+The Globalcare Legacy System Connector is a configurable component within the Nexus Integration Hub designed specifically for this purpose. It bundles several sub-modules:
+
+- **Protocol Adapter:** Translates modern HTTP requests into the appropriate legacy protocol.
+- **Data Transformation Engine:** Handles conversion between data formats (e.g., EBCDIC to ASCII, JSON to fixed-width).
+- **Session Manager:** Manages stateful connections and screen scraping for terminal-based applications.
+- **Security Broker:** Interfaces with legacy security managers to authenticate and authorize requests.
+
+## 3. Configuration Steps: A Walkthrough
+
+This example demonstrates connecting to an IBM i (AS/400) system to read customer data from a DB2/400 file.
+
+### Step 1: Install the Connector Agent (If Required)
+For some deeply integrated scenarios, a lightweight agent may need to be installed on the legacy system or a proxy server. This agent acts as a secure gateway for the Nexus Hub. Follow the installation guide provided by our support team.
+
+### Step 2: Configure the Connector in Nexus Hub
+- Navigate to the "Connector Library" and select "IBM i (AS/400) Connector."
+- **Connection Details:**
+    - **Host/IP Address:** The network address of your IBM i system.
+    - **Port:** The port for the database or service you are connecting to (e.g., 8471 for SQL).
+    - **Credentials:** Provide a service account username and password with the necessary permissions on the IBM i system. It is critical to use a dedicated service account, not a personal user account.
+- **Data Settings:**
+    - **EBCDIC CCSID:** Specify the Coded Character Set Identifier (e.g., 37 for US English) to ensure correct character translation.
+    - **Library List:** Enter the list of libraries where the required files (tables) are located.
+
+### Step 3: Define the Data Source
+- Within the connector configuration, navigate to the "Data Sources" tab and click "Add New."
+- **Data Source Name:** `DB2_Customer_File`
+- **Type:** `Database Query`
+- **SQL Statement:** Enter the SQL query to retrieve the data. DB2/400 uses a specific SQL syntax.
+  ```sql
+  SELECT CUSTID, CUSTNAME, CUSTADDR FROM MYLIB/CUSTOMERS
+  ```
+- **Test Query:** Execute the query to confirm the connector can retrieve data successfully. The results will be displayed in a JSON format, having been automatically transformed by the connector.
+- **Save the Data Source.**
+
+## 4. Using the Legacy Data in a Workflow
+
+Once the connector is configured, you can use it in a Nexus workflow like any other modern connector.
+
+- **Trigger:** Create a workflow that runs on a schedule (e.g., every hour).
+- **Action 1: Read Legacy Data**
+    - Drag the "IBM i (AS/400) Connector" onto the canvas.
+    - **Action:** "Execute Data Source"
+    - **Data Source:** Select `DB2_Customer_File` from the dropdown.
+    - The output of this step will be an array of customer records in JSON format.
+- **Action 2: Send to Modern System**
+    - Drag a "REST API" connector onto the canvas.
+    - Configure it to `POST` the JSON data to a modern CRM or data warehouse endpoint.
+
+## Security Considerations
+
+- **Network Security:** Ensure that the connection between the Nexus Hub and the legacy system is secured, either through a private network (VPN, VPC) or by using TLS encryption.
+- **Data Encryption:** The connector agent and the Nexus Hub encrypt all data in transit. Ensure any sensitive data is also encrypted at rest in accordance with your company's security policy.
+- **Permissions:** The service account used for the connection must have the minimum required permissions. It should only have read access if that is all that is needed. Avoid using accounts with `*ALLOBJ` authority.
+
+By leveraging Globalcare's specialized connectors, you can safely unlock the valuable data within your legacy systems, extending their life and integrating them fully into your modern enterprise architecture.

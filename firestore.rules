@@ -1,0 +1,103 @@
+/**
+ * Core Philosophy: This ruleset enforces a strict user-ownership model. All data
+ * is scoped to a specific user, and access is granted only to the authenticated
+ * user who owns that data. The default security posture is deny-all.
+ *
+ * Data Structure: The data is organized hierarchically under a top-level `users`
+ * collection. Each user has a document keyed by their UID (`/users/{userId}`),
+ * which contains their profile. All user-specific content, such as enquiries,
+ * is stored in subcollections under their respective user document (e.g.,
+ * `/users/{userId}/enquiries/{enquiryId}`).
+ *
+ * Key Security Decisions:
+ * - User Listing Disabled: Listing documents from the top-level `/users`
+ *   collection is explicitly forbidden to protect user privacy and prevent
+ *   enumeration attacks.
+ * - Strict Ownership: A user can only read, create, update, or delete data
+ *   within their own document tree (i.e., `/users/{auth.uid}/...`).
+ * - Relational Integrity: On creation, documents must contain fields that link
+ *   them back to their parent path (e.g., an Enquiry document must have a `userId`
+ *   field that matches the `{userId}` in its path). These relational fields are
+ *   enforced as immutable on update to prevent re-association.
+ *
+ * Denormalization for Authorization: To ensure fast and secure authorization,
+ * subcollection documents (like 'Enquiry') contain a denormalized `userId` field.
+ * This allows security rules to validate ownership directly from the document's
+ * data without performing a slow and costly `get()` on the parent user document.
+ *
+ * Structural Segregation: User data is naturally segregated into separate
+ * document trees, making it impossible for one user's queries to accidentally
+ * access another user's private data.
+ */
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ----------------------------------------------------------------------
+    // Helper Functions
+    // ----------------------------------------------------------------------
+
+    /**
+     * Checks if the user is authenticated.
+     */
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    /**
+     * Validates if the currently authenticated user's UID matches the
+     * provided userId, establishing document ownership.
+     */
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    /**
+     * Validates ownership for an existing document. Used for update and
+     * delete operations to ensure the document exists before the operation.
+     */
+    function isExistingOwner(userId) {
+      return isOwner(userId) && resource != null;
+    }
+
+
+    // ----------------------------------------------------------------------
+    // User Profiles
+    // ----------------------------------------------------------------------
+
+    /**
+     * @description Controls access to a user's own profile document.
+     * @path /users/{userId}
+     * @allow (create) An authenticated user creating their own user profile document for the first time.
+     * @deny (list) Any user attempting to list all documents in the `users` collection.
+     * @principle Restricts access to a user's own data tree and prevents user enumeration.
+     */
+    match /users/{userId} {
+      allow get, list: if isOwner(userId);
+      allow create: if isOwner(userId) && request.resource.data.id == userId;
+      allow update: if isExistingOwner(userId) && request.resource.data.id == resource.data.id;
+      allow delete: if isExistingOwner(userId);
+    }
+
+
+    // ----------------------------------------------------------------------
+    // User Enquiries
+    // ----------------------------------------------------------------------
+
+    /**
+     * @description Controls access to enquiries, which are user-owned and private.
+     * @path /users/{userId}/enquiries/{enquiryId}
+     * @allow (create) An authenticated user creating a new enquiry under their own profile.
+     * @deny (get) User 'A' attempting to read an enquiry belonging to user 'B'.
+     * @principle Enforces document ownership and validates relational integrity between a subcollection document and its parent.
+     */
+    match /users/{userId}/enquiries/{enquiryId} {
+      allow get: if isOwner(userId);
+      allow list: if isOwner(userId);
+      allow create: if isOwner(userId) && request.resource.data.userId == userId && request.resource.data.id == enquiryId;
+      allow update: if isExistingOwner(userId) && request.resource.data.userId == resource.data.userId && request.resource.data.id == resource.data.id;
+      allow delete: if isExistingOwner(userId);
+    }
+
+  }
+}

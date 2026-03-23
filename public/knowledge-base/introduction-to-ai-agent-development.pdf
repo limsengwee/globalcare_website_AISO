@@ -1,0 +1,66 @@
+
+Title: Introduction to AI Agent Development
+
+## Introduction
+
+An AI Agent is more than just a chatbot. It's an autonomous system designed to achieve specific goals by perceiving its environment, making decisions, and taking actions. The Globalcare platform provides a framework for building, testing, and deploying custom AI agents that can automate tasks and interact with your business systems. This guide provides a primer on the core concepts of agent development.
+
+## 1. The Agent Lifecycle: OODA Loop
+
+AI agents operate on a continuous cycle of decision-making, often described by the OODA loop: **Observe, Orient, Decide, Act.**
+
+- **Observe:** The agent perceives its environment. This "environment" can be a user's request in a chat, a new file appearing in a storage bucket, a new record in a database, or data from an external API.
+- **Orient:** The agent analyzes the new information, combines it with its existing knowledge and context (its "memory"), and determines its current state relative to its goal. This is the "thinking" part of the loop.
+- **Decide:** Based on its orientation, the agent chooses the best course of action from a set of available options. This might be to ask a clarifying question, call a specific tool, or provide a final answer.
+- **Act:** The agent executes the chosen action. This could be calling an API, writing to a database, sending an email, or generating a response to the user.
+
+This loop repeats until the agent has achieved its primary goal.
+
+## 2. Defining the Agent's Goal and Persona
+
+Before you begin, you must clearly define what the agent is supposed to do. A well-defined goal is critical.
+
+- **Goal:** The primary objective of the agent. This should be a clear, concise statement.
+    - *Bad Goal:* "Help with sales."
+    - *Good Goal:* "Act as a sales development representative to qualify inbound leads from the website contact form. The final output should be a qualified lead record created in Salesforce with a lead score from 1-10."
+- **Persona:** Define the agent's personality and communication style through system instructions.
+    - *Example Persona:* "You are a friendly and helpful sales assistant named 'Alex.' You are professional but not robotic. Your goal is to understand the customer's needs and see if they are a good fit for our products. You should never promise specific pricing."
+
+## 3. Giving the Agent Tools
+
+An agent is only as capable as the tools it can use. A "tool" is a function or API that the agent can decide to call to get information or perform an action.
+
+On the Globalcare platform, you can define tools that allow the agent to interact with your business systems.
+
+**Example: Creating a `check_product_inventory` Tool**
+
+You would define a tool that connects to your inventory management system.
+- **Name:** `check_product_inventory`
+- **Description:** "Use this tool to check the current stock level for a specific product SKU." (This description is crucial, as it's how the agent knows when to use the tool).
+- **Input Parameters:** `productSku` (string).
+- **Output:** A number representing the quantity on hand.
+
+When a user asks, "How many of the X-45 model do you have in stock?", the agent's reasoning process (Orient/Decide) will be:
+1. The user is asking about stock levels.
+2. I have a tool called `check_product_inventory` that is used for checking stock.
+3. The user mentioned "X-45," which looks like a product SKU.
+4. I will **Decide** to call the `check_product_inventory` tool with `productSku` set to "X-45".
+5. I will **Act** by executing the tool call.
+6. I will **Observe** the result (e.g., `78`).
+7. I will **Orient** myself: the stock level is 78.
+8. I will **Decide** to formulate a response to the user.
+9. I will **Act** by saying, "We currently have 78 units of the X-45 model in stock."
+
+## 4. The Sandbox: Testing and Iteration
+
+You should never deploy an untested agent to production. The platform provides a development sandbox where you can interact with your agent and see its "thoughts."
+
+The sandbox trace shows you:
+- The user's input.
+- The agent's reasoning process.
+- Which tool the agent decided to call.
+- The exact parameters it used for the tool call.
+- The data that was returned by the tool.
+- The final response the agent generated.
+
+This visibility is essential for debugging and refining your agent's behavior. If the agent makes a mistake, you can adjust its persona, its goal, or the descriptions of its tools to guide it toward the correct behavior in the future.

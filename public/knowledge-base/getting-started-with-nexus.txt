@@ -1,0 +1,84 @@
+Title: Getting Started with Nexus Integration Hub
+
+## Introduction
+
+Welcome to the Nexus Integration Hub, Globalcare's enterprise-grade middleware platform designed to connect disparate systems, applications, and data sources. This guide will walk you through the initial setup, configuration of your first connector, and the creation of a basic data synchronization workflow.
+
+## 1. Initial Login and Dashboard Overview
+
+### Accessing the Hub
+Your Nexus Integration Hub instance can be accessed via the unique URL provided by your administrator (e.g., `https://[your-company].nexus-hub.com`).
+
+### First Login
+- Use the credentials provided to you to log in.
+- Upon first login, you will be prompted to change your password and set up two-factor authentication (2FA) for enhanced security.
+
+### Navigating the Dashboard
+The main dashboard provides a high-level overview of your integration ecosystem:
+- **System Status:** Real-time health of all connected systems and endpoints.
+- **Workflow Activity:** A live feed of running, completed, and failed integration workflows.
+- **Connector Library:** Access to all available pre-built and custom connectors.
+- **Audit Logs:** A searchable log of all system and user activities.
+
+## 2. Configuring Your First Connector
+
+Connectors are the building blocks of Nexus, allowing the hub to communicate with other systems. Let's configure a connector for a common use case: connecting to a Salesforce CRM.
+
+### Step 1: Select the Connector
+- Navigate to the "Connector Library" from the main dashboard.
+- Use the search bar to find "Salesforce" and click "Configure."
+
+### Step 2: Provide Credentials and Settings
+- **Authentication:** Choose "OAuth 2.0" as the authentication method. Click "Authorize" to be redirected to the Salesforce login page. Log in with your Salesforce credentials to grant Nexus access.
+- **Environment:** Select "Production" or "Sandbox" depending on the Salesforce instance you wish to connect to.
+- **Objects:** Specify which Salesforce objects you want Nexus to have access to (e.g., `Account`, `Contact`, `Opportunity`). For this initial setup, select `Account`.
+- **Test Connection:** Click the "Test Connection" button. You should see a "Connection Successful" message.
+
+### Step 3: Save the Connector
+- Give your connector a descriptive name, such as "Salesforce Production CRM."
+- Click "Save Connector." It will now appear in your "My Connectors" list.
+
+## 3. Creating a Basic Data Synchronization Workflow
+
+Workflows define the logic for how data moves between systems. In this example, we will create a workflow to synchronize new customer accounts from a local database to Salesforce.
+
+### Step 1: Open the Workflow Designer
+- Navigate to "Workflows" from the main menu and click "Create New Workflow."
+
+### Step 2: Define the Trigger
+- The trigger is the event that starts the workflow.
+- Drag the "Database" connector from the right-hand panel onto the canvas.
+- Configure the trigger:
+    - **Action:** "On New Row Created"
+    - **Table:** `customers`
+    - **Frequency:** Set to poll for new rows every 5 minutes.
+
+### Step 3: Add a Transformation Step
+- Transformations allow you to map and modify data as it flows between systems.
+- Drag a "Data Mapper" module onto the canvas and connect it to the output of the trigger.
+- Configure the mapper:
+    - **Input Schema:** The mapper will automatically detect the schema from your `customers` table.
+    - **Output Schema:** Select the "Salesforce" connector and the `Account` object.
+    - **Mapping:** Drag fields from the input schema to the corresponding fields in the output schema (e.g., `customer_name` -> `Name`, `company_website` -> `Website`).
+
+### Step 4: Define the Action
+- The action is what the workflow does with the processed data.
+- Drag the "Salesforce" connector onto the canvas and connect it to the output of the "Data Mapper."
+- Configure the action:
+    - **Action:** "Create Record"
+    - **Object:** `Account`
+    - The connector will use the data provided by the Data Mapper to create the new account.
+
+### Step 5: Save and Activate
+- Give your workflow a name, such as "New Customer Sync to Salesforce."
+- Click "Save" and then toggle the "Activate" switch to "On."
+
+Your workflow is now live. Whenever a new row is added to your local `customers` table, Nexus will automatically create a corresponding Account in Salesforce within 5 minutes.
+
+## Security Best Practices
+
+- **Principle of Least Privilege:** When configuring connectors, only grant access to the specific data objects and permissions required for the workflow to function.
+- **Use Service Accounts:** Whenever possible, use dedicated service accounts for connections rather than individual user accounts.
+- **Regularly Review Audit Logs:** Periodically check the audit logs for any unauthorized or unusual activity.
+
+Congratulations! You have successfully set up your first integration in the Nexus Integration Hub.

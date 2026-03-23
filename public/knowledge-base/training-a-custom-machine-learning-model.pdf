@@ -1,0 +1,98 @@
+
+Title: Training a Custom Machine Learning Model
+
+## Introduction
+
+While the Globalcare platform provides a wide range of pre-built AI capabilities, there are times when your unique business challenges require a bespoke machine learning (ML) model. Our integrated ML Workbench provides a managed environment for data scientists and developers to prepare data, select an architecture, train a model, and deploy it as a callable endpoint within your workflows. This technical guide provides a high-level overview of the process.
+
+**Prerequisites:** This guide assumes a basic understanding of machine learning concepts like classification, regression, training/validation splits, and evaluation metrics.
+
+## 1. The ML Workbench: An Integrated Environment
+
+The ML Workbench is a Jupyter-based environment that comes pre-configured with common data science libraries (e.g., Pandas, NumPy, Scikit-learn, TensorFlow, PyTorch) and is integrated with the rest of the Globalcare platform. This integration is key, as it allows you to:
+- Securely access data from your Enterprise Data Lake or other connected sources.
+- Deploy a trained model as a private API endpoint with a single click.
+- Version your models and datasets for reproducibility.
+
+## 2. The Model Training Lifecycle
+
+The process of training a custom model follows a standard data science lifecycle.
+
+**Step 1: Problem Definition and Data Acquisition**
+- **Define the Objective:** What business problem are you trying to solve? What do you want to predict? (e.g., "Predict customer churn," "Classify inbound support tickets," "Forecast product demand").
+- **Identify Data Sources:** Identify the data needed to train the model. Using the workbench, you can write a query to pull data directly from your Gold Zone in the data lake into a Pandas DataFrame.
+
+```python
+# Example: Load data in the ML Workbench
+import globalcare.datalake as gc_dl
+
+# SQL query to get customer data and churn status
+query = """
+SELECT
+    c.customer_id,
+    c.tenure_months,
+    c.monthly_charges,
+    s.service_plan,
+    l.last_login_days_ago,
+    churned_in_last_90_days AS target
+FROM customers c
+JOIN subscriptions s ON c.customer_id = s.customer_id
+JOIN logins l ON c.customer_id = l.customer_id
+"""
+
+# Load into a pandas DataFrame
+df = gc_dl.query(query)
+```
+
+**Step 2: Data Preprocessing and Feature Engineering**
+Raw data is rarely ready for training. This is often the most time-consuming part of the process.
+- **Cleaning:** Handle missing values (e.g., by imputation) and correct outliers.
+- **Encoding:** Convert categorical features into numerical representations (e.g., one-hot encoding for `service_plan`).
+- **Feature Scaling:** Scale numerical features to a common range (e.g., using `StandardScaler` or `MinMaxScaler`) to help the model converge.
+- **Splitting:** Split your dataset into training, validation, and test sets.
+
+**Step 3: Model Selection and Training**
+- **Choose an Architecture:** Based on your problem, select a model architecture.
+    - *Classification:* Logistic Regression, Random Forest, XGBoost, or a neural network.
+    - *Regression:* Linear Regression, Gradient Boosting, or a neural network.
+- **Train the Model:** Fit the model on your training dataset. The workbench provides access to GPU resources for training deep learning models.
+
+```python
+# Example: Training a simple classification model
+from sklearn.model_selection import train_test_split
+from sklearn.ensemble import RandomForestClassifier
+
+# Assume df is preprocessed
+X = df.drop('target', axis=1)
+y = df['target']
+
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+model = RandomForestClassifier(n_estimators=100, random_state=42)
+model.fit(X_train, y_train)
+```
+
+**Step 4: Evaluation**
+- **Evaluate Performance:** Use the test set to evaluate your model's performance on unseen data.
+    - *Classification Metrics:* Accuracy, Precision, Recall, F1-Score, AUC-ROC.
+    - *Regression Metrics:* Mean Absolute Error (MAE), Mean Squared Error (MSE), R-squared.
+- **Iterate:** If the performance is not satisfactory, you may need to go back to feature engineering, try a different model architecture, or tune hyperparameters.
+
+## 3. Deployment and Integration
+
+Once you are satisfied with your model, you can deploy it directly from the workbench.
+
+1.  **Save the Model:** Use the integrated model registry to save your trained model, which automatically versions it.
+
+    ```python
+    import globalcare.ml as gc_ml
+
+    # Log metrics and save the model
+    accuracy = model.score(X_test, y_test)
+    gc_ml.log_metric('accuracy', accuracy)
+    gc_ml.save_model(model, 'churn_predictor_v1')
+    ```
+
+2.  **Deploy as an Endpoint:** Navigate to the "Models" tab in the platform UI. Find your saved model (`churn_predictor_v1`) and click "Deploy." This will provision a secure, scalable REST API endpoint for your model.
+
+3.  **Integrate into Workflows:** You can now call this endpoint from anywhere, including from within a Nexus Hub workflow. For example, you could create a workflow that runs daily, gets a list of all active customers, calls your deployed model for each one, and if the churn probability is high, creates a task for the customer success team to reach out to them.

@@ -1,0 +1,124 @@
+{
+  "entities": {
+    "User": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "User",
+      "type": "object",
+      "description": "Represents a user of the InnovCareAI platform.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the user."
+        },
+        "email": {
+          "type": "string",
+          "description": "User's email address.",
+          "format": "email"
+        },
+        "firstName": {
+          "type": "string",
+          "description": "User's first name."
+        },
+        "lastName": {
+          "type": "string",
+          "description": "User's last name."
+        },
+        "enquiryIds": {
+          "type": "array",
+          "description": "References to Enquiries submitted by the user. (Relationship: User 1:N Enquiry)",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "email"
+      ]
+    },
+    "Enquiry": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Enquiry",
+      "type": "object",
+      "description": "Represents an enquiry submitted by a user.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the enquiry."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to the User who submitted the enquiry. (Relationship: User 1:N Enquiry)"
+        },
+        "subject": {
+          "type": "string",
+          "description": "Subject of the enquiry."
+        },
+        "message": {
+          "type": "string",
+          "description": "Content of the enquiry message."
+        },
+        "submissionDate": {
+          "type": "string",
+          "description": "Date and time the enquiry was submitted.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "subject",
+        "message",
+        "submissionDate"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous",
+      "google.com"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "User",
+          "schema": {
+            "$ref": "#/backend/entities/User"
+          },
+          "description": "Stores user profiles. Uses path-based ownership for private user data.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/enquiries/{enquiryId}",
+        "definition": {
+          "entityName": "Enquiry",
+          "schema": {
+            "$ref": "#/backend/entities/Enquiry"
+          },
+          "description": "Stores enquiries submitted by users. Includes denormalized 'userId' field for authorization independence.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user who submitted the enquiry."
+            },
+            {
+              "name": "enquiryId",
+              "description": "The unique identifier for the enquiry."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore data structure is designed to support user authentication and the application's core features, including enquiry management. The structure emphasizes authorization independence and supports secure list operations (QAPs). \n\nUsers: User data is stored in a dedicated collection (`/users/{userId}`). This adheres to path-based ownership, making security rules simple and efficient.\n\nEnquiries: Enquiries are stored in a subcollection under each user (`/users/{userId}/enquiries/{enquiryId}`). This establishes a clear ownership relationship between users and their enquiries. To ensure Authorization Independence, the `userId` is also stored within each enquiry document. This denormalization allows rules to validate ownership without needing to `get()` the parent user document.\n\nThis design ensures that security rules can be written to validate that only the authenticated user can access their own enquiries.  The structure also supports QAPs, allowing listing of enquiries with rules that ensure only the correct enquiries are exposed based on the authenticated user.\n\n"
+  }
+}

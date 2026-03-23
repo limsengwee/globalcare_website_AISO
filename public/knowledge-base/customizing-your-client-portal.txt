@@ -1,0 +1,74 @@
+Title: Customizing Your Client Portal
+
+## Introduction
+
+Globalcare's Client Portal solution provides a secure, feature-rich, and intuitive platform for your customers to manage their accounts, access services, and interact with your business. A key feature of the portal is its flexibility. This guide will walk you through the administrative options for customizing the portal to match your brand and meet your specific business needs.
+
+Access to the administrative settings requires "Portal Administrator" privileges.
+
+## 1. Branding and Appearance (Look and Feel)
+
+First impressions matter. Aligning the portal's appearance with your corporate branding creates a seamless user experience.
+
+### Accessing Branding Settings
+- Log in with your administrator account.
+- Navigate to `Admin Settings > Appearance > Branding`.
+
+### Customization Options
+- **Logo:** Upload your company logo. The recommended format is SVG, but high-resolution PNGs are also supported. This logo will appear in the portal's header.
+- **Favicon:** Upload a small icon (32x32 pixels) that will appear in the browser tab.
+- **Color Scheme:**
+    - **Primary Color:** Used for buttons, links, and highlights. Enter the hex code for your primary brand color (e.g., `#1A237E`).
+    - **Accent Color:** Used for secondary actions and highlights.
+    - The portal will automatically calculate accessible text colors to ensure readability against your chosen brand colors.
+- **Login Page Background:** Upload a high-quality background image for the login page to create a professional welcome experience.
+
+## 2. Configuring User Roles and Permissions
+
+The portal uses a Role-Based Access Control (RBAC) model to ensure that users can only see and do what they are authorized to.
+
+### Accessing Role Management
+- Navigate to `Admin Settings > Users & Security > Roles`.
+
+### Default Roles
+- **User:** Standard access. Can view their own data and tickets.
+- **Manager:** Can view data and tickets for all users within their organization.
+- **Administrator:** Full administrative access to the portal settings.
+
+### Creating a Custom Role
+- Click "Create New Role."
+- Give the role a name (e.g., "Billing Contact").
+- Go through the list of permissions and check the boxes for the actions this role should be able to perform. For example, a "Billing Contact" role might have permissions to `View Invoices` and `Make Payments` but not `Create Support Tickets`.
+
+### Assigning Roles to Users
+- When inviting a new user or editing an existing one (`Admin Settings > Users & Security > Users`), you can assign one or more roles to them from a dropdown menu.
+
+## 3. Customizing the Dashboard with Widgets
+
+The dashboard is the first thing users see after logging in. You can customize it by adding, removing, and arranging widgets.
+
+### Accessing the Dashboard Layout Editor
+- Navigate to the main dashboard.
+- Click the "Edit Layout" button in the top right corner.
+
+### Managing Widgets
+- **Add Widget:** A panel will appear with a list of available widgets. Examples include:
+    - `Recent Support Tickets`
+    - `Account Overview`
+    - `Latest Invoices`
+    - `Personalized Recommendations (AI)`
+    - `Custom HTML Content`
+- **Arrange Widgets:** Drag and drop widgets to rearrange them on the dashboard grid. You can also resize them by dragging their corners.
+- **Configure Widgets:** Some widgets have their own configuration options. For example, the `Recent Support Tickets` widget can be configured to show 3, 5, or 10 tickets.
+- **Save Layout:** Once you are happy with the layout, click "Save Layout." You can also set this layout as the default for all users or specific user roles.
+
+## 4. Custom HTML Content Widget
+
+The "Custom HTML Content" widget is a powerful tool for adding unique content to the dashboard. You can use it to:
+- Display important announcements.
+- Embed a welcome video.
+- Link to external resources.
+
+To use it, drag the widget onto the dashboard and click its configuration icon. An editor will appear where you can enter your custom HTML code. Note that for security reasons, scripts and certain tags may be sanitized.
+
+By leveraging these customization features, you can transform the client portal from a generic platform into a powerful, branded extension of your business that provides real value to your customers.
